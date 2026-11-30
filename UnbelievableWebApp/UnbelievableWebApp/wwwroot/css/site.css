@@ -1034,3 +1034,581 @@ textarea {
         width: 10px;
     }
 }
+
+
+/* =========================================================
+   IP CALCULATOR
+   ========================================================= */
+
+.ip-page {
+    padding: 65px 0 30px;
+}
+
+.ip-page-header {
+    margin-bottom: 35px;
+}
+
+/* ---------- Main layout ---------- */
+
+.ip-calculator-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+}
+
+.ip-input-panel,
+.ip-info-panel {
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+}
+
+.ip-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+    .ip-panel-heading .card-icon {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .ip-panel-heading h2 {
+        margin: 0 0 3px;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .ip-panel-heading p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+/* ---------- Form ---------- */
+
+.ip-address-input {
+    font-family: monospace;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+.prefix-input-wrapper {
+    position: relative;
+}
+
+.prefix-symbol {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 2;
+    transform: translateY(-50%);
+    color: var(--accent-light);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.prefix-select {
+    padding-left: 35px;
+}
+
+.form-hint {
+    margin-top: 7px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.ip-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.validation-summary {
+    margin-bottom: 15px;
+    color: #fca5a5;
+    font-size: 12px;
+}
+
+    .validation-summary:empty {
+        display: none;
+    }
+
+    .validation-summary ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+.field-error {
+    display: block;
+    margin-top: 5px;
+    color: #fca5a5;
+    font-size: 12px;
+}
+
+.input-validation-error {
+    border-color: #ef4444 !important;
+}
+
+.ip-example {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 27px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.example-link {
+    padding: 5px 10px;
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 6px;
+    background: var(--accent-glow);
+    color: var(--accent-light);
+    font-family: monospace;
+    font-size: 11px;
+}
+
+    .example-link:hover {
+        background: rgba(49, 130, 246, 0.25);
+    }
+
+/* ---------- Information panel ---------- */
+
+.ip-info-panel {
+    background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.13), transparent 40%), var(--bg-card);
+}
+
+.ip-info-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: var(--accent-glow);
+    color: var(--accent-light);
+    font-size: 25px;
+}
+
+.ip-info-panel h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ip-info-panel p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ---------- CIDR example ---------- */
+
+.cidr-example {
+    margin-top: 30px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: rgba(8, 14, 25, 0.5);
+}
+
+.cidr-example-address {
+    margin-bottom: 14px;
+    color: white;
+    font-family: monospace;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+    .cidr-example-address span {
+        color: var(--accent-light);
+    }
+
+.cidr-example-bar {
+    display: flex;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.cidr-network-part {
+    width: 75%;
+    background: var(--accent);
+}
+
+.cidr-host-part {
+    width: 25%;
+    background: var(--success);
+}
+
+.cidr-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+    .cidr-legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .cidr-legend i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+    }
+
+.legend-network {
+    background: var(--accent);
+}
+
+.legend-host {
+    background: var(--success);
+}
+
+/* ---------- Results ---------- */
+
+.ip-results {
+    margin-top: 35px;
+    padding: 30px;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(145deg, #121f34, #0e192a);
+}
+
+.ip-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+    .ip-results-heading h2 {
+        margin: 0;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .ip-results-heading .eyebrow {
+        margin-bottom: 8px;
+    }
+
+.result-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    border-radius: 20px;
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+    .result-status i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+    }
+
+/* ---------- Result summary ---------- */
+
+.result-summary {
+    padding: 25px;
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.08);
+}
+
+.result-summary-label {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.result-main-address {
+    color: white;
+    font-family: monospace;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+    .result-main-address span {
+        color: var(--accent-light);
+    }
+
+.result-summary-mask {
+    margin-top: 7px;
+    color: var(--text-muted);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+/* ---------- Result statistics ---------- */
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin: 20px 0 30px;
+}
+
+.result-stat {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .result-stat span {
+        color: var(--text-muted);
+        font-size: 11px;
+    }
+
+    .result-stat strong {
+        color: var(--accent-light);
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+/* ---------- Result table ---------- */
+
+.result-details h3,
+.ip-range-section h3 {
+    margin-bottom: 17px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.result-table {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+    .result-row:last-child {
+        border-bottom: none;
+    }
+
+    .result-row:nth-child(even) {
+        background: rgba(255, 255, 255, 0.015);
+    }
+
+    .result-row span {
+        color: var(--text-secondary);
+        font-size: 12px;
+    }
+
+    .result-row strong {
+        color: var(--text-primary);
+        font-family: monospace;
+        font-size: 13px;
+        text-align: right;
+    }
+
+/* ---------- Special notes ---------- */
+
+.ip-special-note {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--accent-light);
+    border-radius: 0 8px 8px 0;
+    background: rgba(49, 130, 246, 0.08);
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+    .ip-special-note strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--accent-light);
+    }
+
+/* ---------- Address range ---------- */
+
+.ip-range-section {
+    margin-top: 30px;
+    padding-top: 27px;
+    border-top: 1px solid var(--border-color);
+}
+
+.ip-range-bar {
+    display: flex;
+    overflow: hidden;
+    height: 15px;
+    border-radius: 8px;
+    background: #24334b;
+}
+
+.range-segment {
+    min-width: 4px;
+}
+
+.range-network {
+    flex: 1;
+    background: var(--accent);
+}
+
+.range-host {
+    flex: 5;
+    background: var(--success);
+}
+
+.range-broadcast {
+    flex: 1;
+    background: #f59e0b;
+}
+
+.ip-range-labels {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 15px;
+    margin-top: 17px;
+}
+
+    .ip-range-labels > div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ip-range-labels span:not(.range-dot) {
+        color: var(--text-muted);
+        font-size: 10px;
+    }
+
+    .ip-range-labels strong {
+        color: var(--text-primary);
+        font-family: monospace;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+.range-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.network-dot {
+    background: var(--accent);
+}
+
+.host-dot {
+    background: var(--success);
+}
+
+.broadcast-dot {
+    background: #f59e0b;
+}
+
+/* ---------- Copy results ---------- */
+
+.result-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.copy-status {
+    color: #fca5a5;
+    font-size: 12px;
+}
+
+    .copy-status.copy-success {
+        color: var(--success);
+    }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991px) {
+
+    .ip-calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ip-info-panel {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ip-page {
+        padding-top: 40px;
+    }
+
+    .ip-input-panel,
+    .ip-info-panel,
+    .ip-results {
+        padding: 20px;
+    }
+
+    .ip-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .result-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .result-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+        .result-row strong {
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+    .ip-range-labels {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .ip-form-actions {
+        flex-direction: column;
+    }
+
+        .ip-form-actions button {
+            width: 100%;
+        }
+}

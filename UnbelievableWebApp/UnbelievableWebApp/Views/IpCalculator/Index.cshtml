@@ -1,0 +1,392 @@
+﻿@model UnbelievableWebApp.Models.IpCalculatorViewModel
+
+@{
+    ViewData["Title"] = "IP-калькулятор";
+}
+
+<section class="ip-page">
+    <div class="container">
+
+        <div class="ip-page-header">
+            <div class="eyebrow">NETWORK TOOLS / IPV4</div>
+
+            <h1 class="section-title">IP-калькулятор</h1>
+
+            <p class="section-subtitle">
+                Рассчитывай параметры IPv4-подсетей, определяй адреса
+                сети, Broadcast и диапазоны доступных IP-адресов.
+            </p>
+        </div>
+
+        <div class="ip-calculator-layout">
+
+            <!-- Форма ввода -->
+            <div class="ip-input-panel">
+                <div class="ip-panel-heading">
+                    <div class="card-icon">⌘</div>
+                    <div>
+                        <h2>Параметры сети</h2>
+                        <p>Укажи IP-адрес и префикс подсети</p>
+                    </div>
+                </div>
+
+                <form asp-controller="IpCalculator"
+                      asp-action="Index"
+                      method="post"
+                      id="ipCalculatorForm">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="validation-summary"></div>
+
+                    <div class="mb-4">
+                        <label asp-for="IpAddress" class="form-label"></label>
+
+                        <input asp-for="IpAddress"
+                               class="form-control ip-address-input"
+                               placeholder="192.168.77.15"
+                               autocomplete="off"
+                               spellcheck="false" />
+
+                        <span asp-validation-for="IpAddress"
+                              class="field-error"></span>
+
+                        <div class="form-hint">
+                            Пример: 192.168.77.15
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="PrefixLength" class="form-label">
+                            Префикс подсети
+                        </label>
+
+                        <div class="prefix-input-wrapper">
+                            <span class="prefix-symbol">/</span>
+
+                            <select asp-for="PrefixLength"
+                                    class="form-select prefix-select"
+                                    id="prefixSelect">
+
+                                @for (int i = 0; i <= 32; i++)
+                                {
+                                    if (i == Model.PrefixLength)
+                                    {
+                                        <option value="@i" selected>/@i</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@i">/@i</option>
+                                    }
+                                }
+
+                            </select>
+                        </div>
+
+                        <span asp-validation-for="PrefixLength"
+                              class="field-error"></span>
+
+                        <div class="form-hint">
+                            Допустимый диапазон: от /0 до /32
+                        </div>
+                    </div>
+
+                    <div class="ip-form-actions">
+                        <button type="submit" class="btn-primary-custom">
+                            Рассчитать сеть →
+                        </button>
+
+                        <button type="button"
+                                class="btn-outline-custom"
+                                id="clearCalculator">
+                            Очистить
+                        </button>
+                    </div>
+                </form>
+
+                <div class="ip-example">
+                    <span>Быстрый пример</span>
+                    <button type="button"
+                            id="loadExample"
+                            class="example-link">
+                        192.168.77.15 /24
+                    </button>
+                </div>
+            </div>
+
+            <!-- Информационная панель -->
+            <div class="ip-info-panel">
+                <div class="ip-info-icon">◈</div>
+
+                <h3>Что такое CIDR?</h3>
+
+                <p>
+                    CIDR (Classless Inter-Domain Routing) —
+                    метод записи IP-адресов и сетевых префиксов.
+                </p>
+
+                <p>
+                    Число после косой черты обозначает количество
+                    битов сетевой части IP-адреса.
+                </p>
+
+                <div class="cidr-example">
+                    <div class="cidr-example-address">
+                        192.168.77.15<span>/24</span>
+                    </div>
+
+                    <div class="cidr-example-bar">
+                        <div class="cidr-network-part"></div>
+                        <div class="cidr-host-part"></div>
+                    </div>
+
+                    <div class="cidr-legend">
+                        <span><i class="legend-network"></i> 24 бита — сеть</span>
+                        <span><i class="legend-host"></i> 8 бит — узлы</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @if (Model.Result != null)
+        {
+            var result = Model.Result;
+
+            <section class="ip-results fade-in" id="calculationResults">
+
+                <div class="ip-results-heading">
+                    <div>
+                        <div class="eyebrow">CALCULATION COMPLETE</div>
+                        <h2>Результаты расчёта</h2>
+                    </div>
+
+                    <span class="result-status">
+                        <i></i> Успешно
+                    </span>
+                </div>
+
+                <div class="result-summary">
+                    <div class="result-summary-label">Исходная сеть</div>
+
+                    <div class="result-main-address">
+                        @result.IpAddress<span>/@result.PrefixLength</span>
+                    </div>
+
+                    <div class="result-summary-mask">
+                        Маска: @result.SubnetMask
+                    </div>
+                </div>
+
+                <div class="result-stats">
+
+                    <div class="result-stat">
+                        <span>Всего адресов</span>
+                        <strong>@result.TotalAddresses.ToString("N0")</strong>
+                    </div>
+
+                    <div class="result-stat">
+                        <span>Доступно узлам</span>
+                        <strong>@result.UsableAddresses.ToString("N0")</strong>
+                    </div>
+
+                    <div class="result-stat">
+                        <span>CIDR</span>
+                        <strong>/@result.PrefixLength</strong>
+                    </div>
+
+                </div>
+
+                <div class="result-details">
+                    <h3>Параметры подсети</h3>
+
+                    <div class="result-table">
+
+                        <div class="result-row">
+                            <span>IP-адрес</span>
+                            <strong>@result.IpAddress</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Маска подсети</span>
+                            <strong>@result.SubnetMask</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Адрес сети</span>
+                            <strong>@result.NetworkAddress</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Broadcast</span>
+                            <strong>@result.BroadcastAddress</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Первый доступный адрес</span>
+                            <strong>@result.FirstHost</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Последний доступный адрес</span>
+                            <strong>@result.LastHost</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Всего адресов</span>
+                            <strong>@result.TotalAddresses.ToString("N0")</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Доступных адресов узлов</span>
+                            <strong>@result.UsableAddresses.ToString("N0")</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+                @if (result.IsPointToPoint)
+                {
+                    <div class="ip-special-note">
+                        <strong>Особенность подсети /31</strong>
+                        Согласно RFC 3021, оба адреса такой подсети
+                        могут использоваться как адреса узлов на
+                        point-to-point соединении.
+                    </div>
+                }
+                else if (result.IsSingleAddress)
+                {
+                    <div class="ip-special-note">
+                        <strong>Особенность подсети /32</strong>
+                        Это маршрут к одному конкретному IP-адресу.
+                        Адрес сети и Broadcast совпадают, а количество
+                        адресов составляет 1.
+                    </div>
+                }
+
+                <!-- Визуализация диапазона -->
+                <div class="ip-range-section">
+                    <h3>Диапазон подсети</h3>
+
+                    <div class="ip-range-bar">
+                        <div class="range-segment range-network"></div>
+                        <div class="range-segment range-host"></div>
+                        <div class="range-segment range-broadcast"></div>
+                    </div>
+
+                    <div class="ip-range-labels">
+                        <div>
+                            <span class="range-dot network-dot"></span>
+                            <span>Сеть</span>
+                            <strong>@result.NetworkAddress</strong>
+                        </div>
+
+                        <div>
+                            <span class="range-dot host-dot"></span>
+                            <span>Диапазон узлов</span>
+                            <strong>@result.FirstHost — @result.LastHost</strong>
+                        </div>
+
+                        <div>
+                            <span class="range-dot broadcast-dot"></span>
+                            <span>Broadcast</span>
+                            <strong>@result.BroadcastAddress</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Копирование -->
+                <div class="result-actions">
+
+                    <button type="button"
+                            class="btn-primary-custom copy-results-button"
+                            id="copyResults">
+                        <span>▣</span> Копировать результаты
+                    </button>
+
+                    <span id="copyStatus"
+                          class="copy-status"
+                          aria-live="polite"></span>
+
+                    <textarea id="copyResultsText" hidden>
+IP-калькулятор UnbelievableWebApp
+
+IP-адрес: @result.IpAddress/@result.PrefixLength
+Маска подсети: @result.SubnetMask
+Адрес сети: @result.NetworkAddress
+Broadcast: @result.BroadcastAddress
+Первый доступный адрес: @result.FirstHost
+Последний доступный адрес: @result.LastHost
+Всего адресов: @result.TotalAddresses
+Доступных адресов узлов: @result.UsableAddresses
+                    </textarea>
+
+                </div>
+
+            </section>
+        }
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("ipCalculatorForm");
+            const ipInput = document.getElementById("IpAddress");
+            const prefixSelect = document.getElementById("prefixSelect");
+            const clearButton = document.getElementById("clearCalculator");
+            const exampleButton = document.getElementById("loadExample");
+
+            if (clearButton) {
+                clearButton.addEventListener("click", function () {
+                    ipInput.value = "";
+                    prefixSelect.value = "24";
+
+                    form.querySelectorAll(".field-error").forEach(function (item) {
+                        item.textContent = "";
+                    });
+
+                    const summary = form.querySelector(".validation-summary");
+                    if (summary) {
+                        summary.innerHTML = "";
+                    }
+
+                    ipInput.focus();
+                });
+            }
+
+            if (exampleButton) {
+                exampleButton.addEventListener("click", function () {
+                    ipInput.value = "192.168.77.15";
+                    prefixSelect.value = "24";
+                    ipInput.focus();
+                });
+            }
+
+            const copyButton = document.getElementById("copyResults");
+
+            if (copyButton) {
+                copyButton.addEventListener("click", async function () {
+                    const text = document.getElementById("copyResultsText").value;
+                    const status = document.getElementById("copyStatus");
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        status.textContent = "Результаты скопированы!";
+                        status.classList.add("copy-success");
+                    }
+                    catch {
+                        status.textContent = "Не удалось скопировать. Проверь разрешения браузера.";
+                        status.classList.remove("copy-success");
+                    }
+                });
+            }
+
+        });
+    </script>
+}
