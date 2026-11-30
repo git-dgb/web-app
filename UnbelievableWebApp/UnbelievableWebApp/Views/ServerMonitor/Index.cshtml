@@ -1,0 +1,495 @@
+﻿@{
+    ViewData["Title"] = "Мониторинг сервера";
+}
+
+<section class="monitor-page">
+    <div class="container">
+
+        <div class="monitor-header">
+            <div>
+                <div class="eyebrow">SYSTEM / PERFORMANCE</div>
+                <h1 class="section-title">Мониторинг сервера</h1>
+                <p class="section-subtitle">
+                    Системные показатели и состояние оборудования
+                    в режиме реального времени.
+                </p>
+            </div>
+
+            <div class="monitor-live-status">
+                <span class="monitor-live-dot"></span>
+                <span id="monitorStatus">Подключение...</span>
+            </div>
+        </div>
+
+        <div class="monitor-updated">
+            Последнее обновление:
+            <strong id="lastUpdated">Ожидание данных</strong>
+        </div>
+
+        <!-- CPU и RAM -->
+
+        <div class="monitor-metrics-grid">
+
+            <div class="monitor-metric-card">
+                <div class="monitor-metric-top">
+                    <div class="monitor-metric-icon cpu-icon">
+                        <span>⌘</span>
+                    </div>
+                    <span class="monitor-metric-label">PROCESSOR</span>
+                </div>
+
+                <div class="monitor-metric-value">
+                    <strong id="cpuUsage">—</strong>
+                    <span>%</span>
+                </div>
+
+                <div class="monitor-progress">
+                    <div id="cpuProgress" class="monitor-progress-bar cpu-progress"></div>
+                </div>
+
+                <div class="monitor-metric-footer">
+                    <span>Общая загрузка CPU</span>
+                    <strong id="cpuCores">— ядер</strong>
+                </div>
+            </div>
+
+            <div class="monitor-metric-card">
+                <div class="monitor-metric-top">
+                    <div class="monitor-metric-icon ram-icon">
+                        <span>▤</span>
+                    </div>
+                    <span class="monitor-metric-label">MEMORY</span>
+                </div>
+
+                <div class="monitor-metric-value">
+                    <strong id="ramUsage">—</strong>
+                    <span>%</span>
+                </div>
+
+                <div class="monitor-progress">
+                    <div id="ramProgress" class="monitor-progress-bar ram-progress"></div>
+                </div>
+
+                <div class="monitor-metric-footer">
+                    <span id="ramUsed">— / —</span>
+                    <strong>RAM</strong>
+                </div>
+            </div>
+
+            <div class="monitor-metric-card">
+                <div class="monitor-metric-top">
+                    <div class="monitor-metric-icon uptime-icon">
+                        <span>◷</span>
+                    </div>
+                    <span class="monitor-metric-label">UPTIME</span>
+                </div>
+
+                <div class="monitor-uptime-value" id="systemUptime">
+                    Ожидание
+                </div>
+
+                <div class="monitor-metric-footer">
+                    <span>Время работы ОС</span>
+                    <strong>Система</strong>
+                </div>
+            </div>
+
+            <div class="monitor-metric-card">
+                <div class="monitor-metric-top">
+                    <div class="monitor-metric-icon disk-icon">
+                        <span>▣</span>
+                    </div>
+                    <span class="monitor-metric-label">STORAGE</span>
+                </div>
+
+                <div class="monitor-metric-value">
+                    <strong id="diskCount">—</strong>
+                    <span class="disk-count-label">дисков</span>
+                </div>
+
+                <div class="monitor-metric-footer">
+                    <span>Доступные тома</span>
+                    <strong>Storage</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- График -->
+
+        <div class="monitor-section-card monitor-chart-card">
+
+            <div class="monitor-section-heading">
+                <div>
+                    <div class="eyebrow">LIVE PERFORMANCE</div>
+                    <h2>История нагрузки</h2>
+                    <p>Изменение загрузки CPU и RAM во времени</p>
+                </div>
+
+                <span class="monitor-chart-period">Последние 20 измерений</span>
+            </div>
+
+            <div class="monitor-chart-wrapper">
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <div class="monitor-chart-legend">
+                <span>
+                    <i class="legend-cpu"></i>
+                    CPU
+                </span>
+
+                <span>
+                    <i class="legend-ram"></i>
+                    RAM
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Диски -->
+
+        <div class="monitor-section-card">
+
+            <div class="monitor-section-heading">
+                <div>
+                    <div class="eyebrow">STORAGE INFORMATION</div>
+                    <h2>Дисковые накопители</h2>
+                    <p>Использование пространства файловых томов</p>
+                </div>
+            </div>
+
+            <div id="diskList" class="monitor-disk-list">
+                <div class="monitor-empty">
+                    Получение информации о дисках...
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Информация о системе -->
+
+        <div class="monitor-section-card">
+
+            <div class="monitor-section-heading">
+                <div>
+                    <div class="eyebrow">SYSTEM INFORMATION</div>
+                    <h2>Информация о системе</h2>
+                    <p>Основные характеристики операционной системы</p>
+                </div>
+            </div>
+
+            <div class="monitor-system-grid">
+
+                <div class="monitor-system-item">
+                    <span>Операционная система</span>
+                    <strong id="osDescription">—</strong>
+                </div>
+
+                <div class="monitor-system-item">
+                    <span>Архитектура</span>
+                    <strong id="architecture">—</strong>
+                </div>
+
+                <div class="monitor-system-item">
+                    <span>Логические процессоры</span>
+                    <strong id="processorCount">—</strong>
+                </div>
+
+                <div class="monitor-system-item">
+                    <span>Версия .NET</span>
+                    <strong id="dotnetVersion">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="monitor-footer-note">
+            <span>ⓘ</span>
+            Показатели обновляются автоматически каждые 3 секунды.
+            Данные относятся к операционной системе, на которой запущено приложение.
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const apiUrl = '@Url.Action("Snapshot", "ServerMonitor")';
+
+            const statusElement = document.getElementById("monitorStatus");
+            const updatedElement = document.getElementById("lastUpdated");
+
+            const cpuElement = document.getElementById("cpuUsage");
+            const ramElement = document.getElementById("ramUsage");
+
+            const cpuProgress = document.getElementById("cpuProgress");
+            const ramProgress = document.getElementById("ramProgress");
+
+            const chartLabels = [];
+            const cpuHistory = [];
+            const ramHistory = [];
+
+            const chartContext = document
+                .getElementById("performanceChart")
+                .getContext("2d");
+
+            const performanceChart = new Chart(chartContext, {
+                type: "line",
+
+                data: {
+                    labels: chartLabels,
+
+                    datasets: [
+                        {
+                            label: "CPU",
+                            data: cpuHistory,
+                            borderColor: "#3989e8",
+                            backgroundColor: "rgba(57, 137, 232, 0.10)",
+                            borderWidth: 2,
+                            tension: 0.35,
+                            fill: true,
+                            pointRadius: 2,
+                            pointHoverRadius: 5
+                        },
+                        {
+                            label: "RAM",
+                            data: ramHistory,
+                            borderColor: "#24b58a",
+                            backgroundColor: "rgba(36, 181, 138, 0.08)",
+                            borderWidth: 2,
+                            tension: 0.35,
+                            fill: true,
+                            pointRadius: 2,
+                            pointHoverRadius: 5
+                        }
+                    ]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+
+                    interaction: {
+                        intersect: false,
+                        mode: "index"
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: "#8994a5",
+                                maxTicksLimit: 7
+                            }
+                        },
+
+                        y: {
+                            min: 0,
+                            max: 100,
+
+                            ticks: {
+                                color: "#8994a5",
+                                callback: value => value + "%"
+                            },
+
+                            grid: {
+                                color: "rgba(130, 145, 165, 0.12)"
+                            }
+                        }
+                    }
+                }
+            });
+
+            function formatBytes(bytes) {
+                if (bytes === 0)
+                    return "0 B";
+
+                const units = ["B", "KB", "MB", "GB", "TB"];
+                const index = Math.floor(Math.log(bytes) / Math.log(1024));
+
+                const value = bytes / Math.pow(1024, index);
+
+                return value.toFixed(index >= 3 ? 2 : 1) + " " + units[index];
+            }
+
+            function formatUptime(seconds) {
+                const days = Math.floor(seconds / 86400);
+                const hours = Math.floor((seconds % 86400) / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+
+                return `${days} дн. ${hours} ч. ${minutes} мин.`;
+            }
+
+            function updateDiskList(disks) {
+                const container = document.getElementById("diskList");
+
+                container.replaceChildren();
+
+                document.getElementById("diskCount").textContent = disks.length;
+
+                if (disks.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "monitor-empty";
+                    empty.textContent = "Информация о дисках недоступна.";
+                    container.appendChild(empty);
+                    return;
+                }
+
+                disks.forEach(function (disk) {
+
+                    const item = document.createElement("div");
+                    item.className = "monitor-disk-item";
+
+                    const heading = document.createElement("div");
+                    heading.className = "monitor-disk-heading";
+
+                    const name = document.createElement("strong");
+                    name.textContent = disk.name;
+
+                    const format = document.createElement("span");
+                    format.textContent = disk.format;
+
+                    heading.append(name, format);
+
+                    const progress = document.createElement("div");
+                    progress.className = "monitor-progress monitor-disk-progress";
+
+                    const bar = document.createElement("div");
+                    bar.className = "monitor-progress-bar disk-progress";
+                    bar.style.width = disk.usagePercent + "%";
+
+                    progress.appendChild(bar);
+
+                    const details = document.createElement("div");
+                    details.className = "monitor-disk-details";
+
+                    const used = document.createElement("span");
+                    used.textContent =
+                        "Занято: " + formatBytes(disk.usedBytes);
+
+                    const free = document.createElement("span");
+                    free.textContent =
+                        "Свободно: " + formatBytes(disk.freeBytes);
+
+                    const total = document.createElement("strong");
+                    total.textContent =
+                        formatBytes(disk.totalBytes) +
+                        " (" + disk.usagePercent + "%)";
+
+                    details.append(used, free, total);
+
+                    item.append(heading, progress, details);
+                    container.appendChild(item);
+                });
+            }
+
+            function updateChart(cpu, ram) {
+                const time = new Date().toLocaleTimeString("ru-RU", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                });
+
+                chartLabels.push(time);
+                cpuHistory.push(cpu);
+                ramHistory.push(ram);
+
+                if (chartLabels.length > 20) {
+                    chartLabels.shift();
+                    cpuHistory.shift();
+                    ramHistory.shift();
+                }
+
+                performanceChart.update();
+            }
+
+            async function loadSnapshot() {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: "GET",
+                        cache: "no-store",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    });
+
+                    if (!response.ok)
+                        throw new Error("Ошибка получения данных");
+
+                    const data = await response.json();
+
+                    const cpu = Number(data.cpuUsagePercent) || 0;
+                    const ram = Number(data.memoryUsagePercent) || 0;
+
+                    cpuElement.textContent = cpu.toFixed(1);
+                    ramElement.textContent = ram.toFixed(1);
+
+                    cpuProgress.style.width = cpu + "%";
+                    ramProgress.style.width = ram + "%";
+
+                    document.getElementById("cpuCores").textContent =
+                        data.processorCount + " логич. ядер";
+
+                    document.getElementById("ramUsed").textContent =
+                        formatBytes(data.memoryUsedBytes) +
+                        " / " +
+                        formatBytes(data.memoryTotalBytes);
+
+                    document.getElementById("systemUptime").textContent =
+                        formatUptime(data.uptimeSeconds);
+
+                    document.getElementById("osDescription").textContent =
+                        data.osDescription;
+
+                    document.getElementById("architecture").textContent =
+                        data.architecture;
+
+                    document.getElementById("processorCount").textContent =
+                        data.processorCount;
+
+                    document.getElementById("dotnetVersion").textContent =
+                        data.dotNetVersion;
+
+                    updateDiskList(data.disks || []);
+                    updateChart(cpu, ram);
+
+                    updatedElement.textContent =
+                        new Date(data.timestamp).toLocaleTimeString("ru-RU");
+
+                    statusElement.textContent = "Система доступна";
+
+                    document.querySelector(".monitor-live-status")
+                        .classList.add("is-online");
+
+                }
+                catch (error) {
+                    statusElement.textContent = "Нет соединения с сервером";
+
+                    document.querySelector(".monitor-live-status")
+                        .classList.remove("is-online");
+                }
+            }
+
+            loadSnapshot();
+
+            setInterval(loadSnapshot, 3000);
+
+        });
+    </script>
+}
