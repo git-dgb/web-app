@@ -1,8 +1,374 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Главная";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- HERO SECTION -->
+<section class="home-hero">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+
+            <div class="col-lg-7 fade-in">
+                <div class="eyebrow">
+                    IT INFRASTRUCTURE & TECHNOLOGY
+                </div>
+
+                <h1 class="hero-title">
+                    Добро пожаловать в
+                    <span>UnbelievableWebApp</span>
+                </h1>
+
+                <p class="hero-description">
+                    Исследуем серверные технологии, компьютерные сети
+                    и современные решения для построения IT-инфраструктуры.
+                </p>
+
+                <div class="hero-actions">
+                    <a asp-controller="IpCalculator"
+                       asp-action="Index"
+                       class="btn-primary-custom">
+                        Открыть инструменты
+                        <span>→</span>
+                    </a>
+
+                    <a href="#about" class="btn-outline-custom">
+                        О проекте
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>NETWORK</strong>
+                        <span>Компьютерные сети</span>
+                    </div>
+
+                    <div class="hero-stat">
+                        <strong>SERVERS</strong>
+                        <span>Серверные технологии</span>
+                    </div>
+
+                    <div class="hero-stat">
+                        <strong>REMOTE</strong>
+                        <span>Удалённый доступ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-visual fade-in">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="server-illustration">
+
+                        <div class="server-top">
+                            <div class="server-light"></div>
+                            <span>INFRASTRUCTURE NODE</span>
+                            <span class="server-status">ONLINE</span>
+                        </div>
+
+                        <div class="server-unit">
+                            <div class="server-unit-icon">▦</div>
+                            <div class="server-lines">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="server-indicators">
+                                <i></i><i></i><i></i>
+                            </div>
+                        </div>
+
+                        <div class="server-unit">
+                            <div class="server-unit-icon">▦</div>
+                            <div class="server-lines">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="server-indicators">
+                                <i></i><i></i><i></i>
+                            </div>
+                        </div>
+
+                        <div class="server-unit">
+                            <div class="server-unit-icon">▦</div>
+                            <div class="server-lines">
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="server-indicators">
+                                <i></i><i></i><i></i>
+                            </div>
+                        </div>
+
+                        <div class="server-bottom">
+                            <span>CPU</span>
+                            <span>MEMORY</span>
+                            <span>NETWORK</span>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-label floating-label-top">
+                        <span class="floating-dot"></span>
+                        SYSTEM ONLINE
+                    </div>
+
+                    <div class="floating-label floating-label-bottom">
+                        <span>⌘</span>
+                        SERVER MANAGEMENT
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">ABOUT THE PROJECT</div>
+
+            <h2 class="section-title">Технологии, которые работают</h2>
+
+            <p class="section-subtitle">
+                UnbelievableWebApp — образовательный IT-проект,
+                посвящённый изучению современных серверных технологий
+                и построению собственной IT-инфраструктуры.
+            </p>
+        </div>
+
+        <div class="about-panel">
+            <div class="about-panel-icon">⌘</div>
+
+            <div>
+                <h3>Теория встречается с практикой</h3>
+
+                <p>
+                    Проект объединяет теоретические материалы и практические
+                    инструменты, позволяющие познакомиться с компьютерными
+                    сетями, серверным оборудованием, мониторингом системных
+                    ресурсов и технологиями удалённого доступа.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DIRECTIONS SECTION -->
+<section class="section directions-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">OUR DIRECTIONS</div>
+
+            <h2 class="section-title">Основные направления</h2>
+
+            <p class="section-subtitle">
+                Четыре направления, объединяющие современную
+                серверную и сетевую инфраструктуру.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="content-card direction-card">
+                    <div class="card-icon">⌘</div>
+
+                    <h3>Компьютерные сети</h3>
+
+                    <p>
+                        IP-адресация, подсети, маршрутизация,
+                        сетевые протоколы и принципы взаимодействия устройств.
+                    </p>
+
+                    <span class="direction-number">01 / NETWORKS</span>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="content-card direction-card">
+                    <div class="card-icon">▤</div>
+
+                    <h3>Серверные технологии</h3>
+
+                    <p>
+                        Серверное оборудование, операционные системы,
+                        виртуализация и системное администрирование.
+                    </p>
+
+                    <span class="direction-number">02 / SERVERS</span>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="content-card direction-card">
+                    <div class="card-icon">◫</div>
+
+                    <h3>Мониторинг</h3>
+
+                    <p>
+                        Анализ загрузки процессора, использования
+                        оперативной памяти и дискового пространства.
+                    </p>
+
+                    <span class="direction-number">03 / MONITORING</span>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="content-card direction-card">
+                    <div class="card-icon">⇄</div>
+
+                    <h3>Удалённые приложения</h3>
+
+                    <p>
+                        Microsoft Remote Desktop Services,
+                        удалённые рабочие столы и публикация приложений.
+                    </p>
+
+                    <span class="direction-number">04 / REMOTE ACCESS</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- TOOLS SECTION -->
+<section class="section tools-section" id="tools">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">INTERACTIVE TOOLS</div>
+
+            <h2 class="section-title">Практические инструменты</h2>
+
+            <p class="section-subtitle">
+                Используй встроенные инструменты для решения
+                практических задач системного администрирования.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="tool-card">
+
+                    <div class="tool-card-top">
+                        <div class="tool-icon">⌘</div>
+                        <span class="tool-badge">NETWORK TOOL</span>
+                    </div>
+
+                    <h3>IP-калькулятор</h3>
+
+                    <p>
+                        Рассчитывай параметры IPv4-подсетей.
+                        Получай адрес сети, маску, Broadcast,
+                        диапазон доступных IP-адресов и другие характеристики.
+                    </p>
+
+                    <a asp-controller="IpCalculator"
+                       asp-action="Index"
+                       class="btn-primary-custom">
+                        Перейти к калькулятору →
+                    </a>
+
+                    <div class="tool-decoration">IP</div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="tool-card tool-card-monitor">
+
+                    <div class="tool-card-top">
+                        <div class="tool-icon">▥</div>
+                        <span class="tool-badge">SYSTEM TOOL</span>
+                    </div>
+
+                    <h3>Мониторинг сервера</h3>
+
+                    <p>
+                        Просматривай реальные характеристики сервера,
+                        на котором запущено приложение. Следи за загрузкой
+                        процессора, оперативной памятью и дисками.
+                    </p>
+
+                    <a asp-controller="ServerMonitor"
+                       asp-action="Index"
+                       class="btn-primary-custom">
+                        Открыть мониторинг →
+                    </a>
+
+                    <div class="tool-decoration">SYS</div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ARTICLE SECTION -->
+<section class="section article-section">
+    <div class="container">
+
+        <div class="article-banner">
+
+            <div class="article-content">
+                <div class="eyebrow">TECHNICAL ARTICLE</div>
+
+                <h2>
+                    Microsoft Remote Desktop Services
+                </h2>
+
+                <h3>
+                    Построение инфраструктуры удалённых приложений
+                </h3>
+
+                <p>
+                    Познакомься с архитектурой Microsoft RDS,
+                    основными компонентами инфраструктуры, лицензированием
+                    и практическим развёртыванием удалённых приложений.
+                </p>
+
+                <a asp-controller="Articles"
+                   asp-action="MicrosoftRds"
+                   class="btn-primary-custom">
+                    Читать статью →
+                </a>
+            </div>
+
+            <div class="article-visual">
+                <div class="rds-node rds-node-user">
+                    <span>USER</span>
+                    <strong>▣</strong>
+                </div>
+
+                <div class="rds-connection"></div>
+
+                <div class="rds-node rds-node-server">
+                    <span>RDS SERVER</span>
+                    <strong>▤</strong>
+                </div>
+
+                <div class="rds-connection"></div>
+
+                <div class="rds-node rds-node-app">
+                    <span>APPLICATION</span>
+                    <strong>▣</strong>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
