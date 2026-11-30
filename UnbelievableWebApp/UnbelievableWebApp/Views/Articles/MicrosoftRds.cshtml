@@ -1,0 +1,703 @@
+﻿@{
+    ViewData["Title"] = "Microsoft Remote Desktop Services";
+}
+
+<section class="article-page">
+    <div class="container">
+
+        <div class="article-hero">
+            <div class="eyebrow">TECHNOLOGY / REMOTE ACCESS</div>
+
+            <div class="article-category">
+                MICROSOFT WINDOWS SERVER
+            </div>
+
+            <h1>Microsoft Remote Desktop Services</h1>
+
+            <p>
+                Архитектура, возможности, публикация удалённых приложений
+                и лицензирование инфраструктуры удалённых рабочих столов.
+            </p>
+
+            <div class="article-meta">
+                <span>Техническая статья</span>
+                <span>•</span>
+                <span>Windows Server 2025</span>
+            </div>
+        </div>
+
+        <div class="article-layout">
+
+            <aside class="article-sidebar">
+                <div class="article-toc">
+                    <div class="article-toc-title">Содержание</div>
+
+                    <a href="#introduction">01. Введение</a>
+                    <a href="#architecture">02. Архитектура RDS</a>
+                    <a href="#deployment">03. Варианты развёртывания</a>
+                    <a href="#resources">04. Удалённые ресурсы</a>
+                    <a href="#security">05. Безопасность</a>
+                    <a href="#licensing">06. Лицензирование</a>
+                    <a href="#conclusion">07. Заключение</a>
+                </div>
+            </aside>
+
+            <article class="article-content">
+
+                <!-- 01 -->
+
+                <section id="introduction" class="article-section">
+
+                    <div class="article-section-number">01 / INTRODUCTION</div>
+
+                    <h2>Введение в Microsoft RDS</h2>
+
+                    <p>
+                        <strong>Remote Desktop Services (RDS)</strong> —
+                        технология Microsoft Windows Server, предназначенная
+                        для централизованного предоставления пользователям
+                        удалённых рабочих столов и приложений.
+                    </p>
+
+                    <p>
+                        Вместо установки и обслуживания программного
+                        обеспечения на каждом пользовательском компьютере
+                        организация может разместить приложения на сервере.
+                        Пользователи подключаются к нему через сеть и
+                        работают с удалённой системой.
+                    </p>
+
+                    <p>
+                        При этом вычисления выполняются на сервере, а
+                        пользовательское устройство получает изображение
+                        рабочего стола, передаёт действия клавиатуры и мыши,
+                        а также другие разрешённые данные.
+                    </p>
+
+                    <div class="article-info-box">
+                        <strong>RDP и RDS — не одно и то же</strong>
+
+                        <p>
+                            RDP (Remote Desktop Protocol) — протокол
+                            удалённого взаимодействия. RDS — набор серверных
+                            ролей и служб, позволяющий централизованно
+                            организовать удалённый доступ, публикацию
+                            приложений, управление сеансами и лицензирование.
+                        </p>
+                    </div>
+
+                    <h3>Где применяется RDS?</h3>
+
+                    <ul>
+                        <li>Предоставление сотрудникам удалённых рабочих мест.</li>
+                        <li>Централизованная публикация корпоративных приложений.</li>
+                        <li>Организация доступа к специализированному ПО.</li>
+                        <li>Обслуживание большого количества пользователей.</li>
+                        <li>Предоставление удалённого доступа к Windows-приложениям с разных устройств.</li>
+                    </ul>
+
+                </section>
+
+                <!-- 02 -->
+
+                <section id="architecture" class="article-section">
+
+                    <div class="article-section-number">02 / ARCHITECTURE</div>
+
+                    <h2>Архитектура Remote Desktop Services</h2>
+
+                    <p>
+                        RDS состоит из нескольких серверных ролей.
+                        Каждая из них отвечает за определённую часть
+                        инфраструктуры. В небольших развёртываниях
+                        некоторые роли могут размещаться на одном сервере.
+                    </p>
+
+                    <div class="article-architecture">
+
+                        <div class="architecture-user">
+                            <span>USER DEVICE</span>
+                            <strong>Пользователь</strong>
+                            <small>Браузер или RDP-клиент</small>
+                        </div>
+
+                        <div class="architecture-arrow">↓</div>
+
+                        <div class="architecture-node gateway-node">
+                            <span>RD GATEWAY</span>
+                            <strong>Шлюз удалённых рабочих столов</strong>
+                            <small>Защищённый внешний доступ</small>
+                        </div>
+
+                        <div class="architecture-arrow">↓</div>
+
+                        <div class="architecture-row">
+                            <div class="architecture-node">
+                                <span>RD WEB ACCESS</span>
+                                <strong>Веб-доступ</strong>
+                                <small>Портал ресурсов</small>
+                            </div>
+
+                            <div class="architecture-node">
+                                <span>RD CONNECTION BROKER</span>
+                                <strong>Брокер подключений</strong>
+                                <small>Управление сеансами</small>
+                            </div>
+                        </div>
+
+                        <div class="architecture-arrow">↓</div>
+
+                        <div class="architecture-node session-node">
+                            <span>RD SESSION HOST</span>
+                            <strong>Сервер сеансов</strong>
+                            <small>Рабочие столы и RemoteApp</small>
+                        </div>
+
+                        <div class="architecture-arrow">↓</div>
+
+                        <div class="architecture-row">
+                            <div class="architecture-node supporting-node">
+                                <span>ACTIVE DIRECTORY</span>
+                                <strong>AD DS</strong>
+                                <small>Учётные записи и группы</small>
+                            </div>
+
+                            <div class="architecture-node supporting-node">
+                                <span>RD LICENSING</span>
+                                <strong>Лицензирование</strong>
+                                <small>Учёт RDS CAL</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h3>Основные компоненты</h3>
+
+                    <div class="article-component-list">
+
+                        <div class="article-component">
+                            <div class="article-component-icon">01</div>
+                            <div>
+                                <h4>RD Session Host</h4>
+                                <p>
+                                    Сервер, на котором выполняются пользовательские
+                                    сеансы, приложения и удалённые рабочие столы.
+                                    Несколько пользователей могут одновременно
+                                    работать на одном сервере в отдельных сеансах.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="article-component">
+                            <div class="article-component-icon">02</div>
+                            <div>
+                                <h4>RD Connection Broker</h4>
+                                <p>
+                                    Управляет подключениями, коллекциями и
+                                    пользовательскими сеансами. Может направлять
+                                    пользователей на нужный сервер и восстанавливать
+                                    подключение к существующему сеансу.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="article-component">
+                            <div class="article-component-icon">03</div>
+                            <div>
+                                <h4>RD Web Access</h4>
+                                <p>
+                                    Предоставляет веб-портал, через который
+                                    пользователи могут получать доступ к
+                                    опубликованным рабочим столам и приложениям.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="article-component">
+                            <div class="article-component-icon">04</div>
+                            <div>
+                                <h4>RD Gateway</h4>
+                                <p>
+                                    Обеспечивает защищённый внешний доступ
+                                    к внутренним RDP-ресурсам через HTTPS.
+                                    Позволяет не публиковать внутренние
+                                    серверы непосредственно в интернете.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="article-component">
+                            <div class="article-component-icon">05</div>
+                            <div>
+                                <h4>RD Licensing</h4>
+                                <p>
+                                    Управляет выдачей и учётом клиентских
+                                    лицензий Remote Desktop Services CAL.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="article-info-box">
+                        <strong>Важное дополнение</strong>
+                        <p>
+                            Active Directory и DNS не являются ролями
+                            Remote Desktop Services, но часто используются
+                            как основа аутентификации, управления пользователями
+                            и разрешения имён в корпоративной RDS-инфраструктуре.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- 03 -->
+
+                <section id="deployment" class="article-section">
+
+                    <div class="article-section-number">03 / DEPLOYMENT</div>
+
+                    <h2>Варианты развёртывания</h2>
+
+                    <p>
+                        Windows Server предлагает несколько вариантов
+                        развёртывания Remote Desktop Services. Выбор зависит
+                        от количества пользователей, требований к изоляции
+                        и необходимого пользовательского опыта.
+                    </p>
+
+                    <h3>Quick Start Deployment</h3>
+
+                    <p>
+                        Упрощённый вариант развёртывания RDS. Подходит
+                        для знакомства с технологией, тестирования и
+                        небольших учебных инфраструктур.
+                    </p>
+
+                    <h3>Standard Deployment</h3>
+
+                    <p>
+                        Более гибкий вариант, позволяющий самостоятельно
+                        распределять роли RDS между серверами и строить
+                        инфраструктуру с учётом её требований.
+                    </p>
+
+                    <h3>Основные модели предоставления ресурсов</h3>
+
+                    <div class="article-comparison">
+
+                        <div class="article-comparison-card">
+                            <div class="comparison-label">SESSION-BASED</div>
+                            <h4>Сеансовая модель</h4>
+                            <p>
+                                Несколько пользователей одновременно
+                                используют один сервер Windows Server.
+                                Каждый пользователь получает отдельный
+                                изолированный сеанс.
+                            </p>
+                        </div>
+
+                        <div class="article-comparison-card">
+                            <div class="comparison-label">VDI</div>
+                            <h4>Virtual Desktop Infrastructure</h4>
+                            <p>
+                                Пользователям предоставляются отдельные
+                                виртуальные машины с пользовательской
+                                операционной системой Windows.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Session-based модель обычно позволяет эффективнее
+                        использовать ресурсы сервера, тогда как VDI
+                        предоставляет более независимые пользовательские
+                        окружения.
+                    </p>
+
+                </section>
+
+                <!-- 04 -->
+
+                <section id="resources" class="article-section">
+
+                    <div class="article-section-number">04 / REMOTE RESOURCES</div>
+
+                    <h2>Публикация удалённых ресурсов</h2>
+
+                    <p>
+                        Одно из главных преимуществ RDS — возможность
+                        предоставлять пользователям не только полноценный
+                        удалённый рабочий стол, но и отдельные приложения.
+                    </p>
+
+                    <h3>Remote Desktop</h3>
+
+                    <p>
+                        Пользователь получает полноценный рабочий стол
+                        удалённой системы. Он может запускать программы,
+                        работать с файлами и использовать доступные
+                        компоненты операционной системы.
+                    </p>
+
+                    <h3>RemoteApp</h3>
+
+                    <p>
+                        RemoteApp позволяет публиковать отдельные приложения.
+                        Пользователь запускает программу удалённо, но
+                        визуально она может выглядеть как обычное локальное
+                        приложение на его компьютере.
+                    </p>
+
+                    <div class="article-info-box">
+                        <strong>Пример использования RemoteApp</strong>
+                        <p>
+                            Администратор публикует Google Chrome на сервере.
+                            Пользователь открывает его через портал RDS
+                            и работает с браузером, не получая при этом
+                            полноценный рабочий стол сервера.
+                        </p>
+                    </div>
+
+                    <h3>Что ещё можно публиковать?</h3>
+
+                    <ul>
+                        <li>Веб-браузеры и офисные приложения.</li>
+                        <li>Корпоративные информационные системы.</li>
+                        <li>Средства администрирования.</li>
+                        <li>Специализированное программное обеспечение.</li>
+                        <li>Другие совместимые приложения Windows.</li>
+                    </ul>
+
+                    <h3>Ограничения технологии</h3>
+
+                    <p>
+                        RDS хорошо подходит для офисных задач и большинства
+                        стандартных приложений. Однако ресурсоёмкие игры,
+                        программы с интенсивной 3D-графикой и некоторые
+                        мультимедийные сценарии могут требовать дополнительной
+                        настройки графического ускорения и специализированной
+                        инфраструктуры.
+                    </p>
+
+                </section>
+
+                <!-- 05 -->
+
+                <section id="security" class="article-section">
+
+                    <div class="article-section-number">05 / SECURITY</div>
+
+                    <h2>Безопасность и внешний доступ</h2>
+
+                    <p>
+                        При предоставлении удалённого доступа через интернет
+                        важно не открывать внутренние серверы напрямую.
+                        Для этого в инфраструктуре RDS предусмотрен
+                        RD Gateway.
+                    </p>
+
+                    <h3>Как работает RD Gateway?</h3>
+
+                    <p>
+                        Внешний пользователь подключается к шлюзу,
+                        который принимает соединение через защищённый
+                        транспорт и передаёт разрешённые RDP-подключения
+                        к внутренним ресурсам.
+                    </p>
+
+                    <div class="article-flow">
+                        <div>
+                            <strong>Пользователь</strong>
+                            <small>Внешняя сеть</small>
+                        </div>
+                        <span>→</span>
+                        <div>
+                            <strong>HTTPS</strong>
+                            <small>TCP 443</small>
+                        </div>
+                        <span>→</span>
+                        <div>
+                            <strong>RD Gateway</strong>
+                            <small>Проверка доступа</small>
+                        </div>
+                        <span>→</span>
+                        <div>
+                            <strong>RDP</strong>
+                            <small>Внутренний ресурс</small>
+                        </div>
+                    </div>
+
+                    <h3>Основные механизмы защиты</h3>
+
+                    <div class="article-security-list">
+                        <div>
+                            <strong>SSL/TLS-сертификаты</strong>
+                            <p>
+                                Используются для защиты соединения
+                                и проверки подлинности сервера.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong>Connection Authorization Policy (CAP)</strong>
+                            <p>
+                                Определяет, каким пользователям разрешено
+                                подключаться через шлюз.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong>Resource Authorization Policy (RAP)</strong>
+                            <p>
+                                Определяет, к каким внутренним компьютерам
+                                пользователь может подключаться.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong>Active Directory</strong>
+                            <p>
+                                Позволяет централизованно управлять
+                                учётными записями и группами доступа.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="article-warning-box">
+                        <strong>Не публикуйте RDP напрямую в интернет</strong>
+                        <p>
+                            Не рекомендуется открывать TCP/UDP 3389
+                            непосредственно для внешних подключений.
+                            Для внешнего доступа следует использовать
+                            подходящую защищённую архитектуру, например
+                            RD Gateway, VPN и дополнительные механизмы
+                            контроля доступа.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- 06 -->
+
+                <section id="licensing" class="article-section">
+
+                    <div class="article-section-number">06 / LICENSING</div>
+
+                    <h2>Лицензирование Microsoft RDS</h2>
+
+                    <p>
+                        Лицензирование Remote Desktop Services — важная
+                        часть планирования инфраструктуры. Для корректного
+                        использования Windows Server и RDS необходимо
+                        учитывать несколько типов клиентских лицензий.
+                    </p>
+
+                    <h3>Windows Server CAL и RDS CAL</h3>
+
+                    <p>
+                        Эти лицензии выполняют разные функции и не заменяют
+                        друг друга.
+                    </p>
+
+                    <div class="article-comparison">
+
+                        <div class="article-comparison-card">
+                            <div class="comparison-label">WINDOWS SERVER CAL</div>
+                            <h4>Клиентская лицензия Windows Server</h4>
+                            <p>
+                                Предоставляет право доступа к соответствующим
+                                службам Windows Server в соответствии
+                                с условиями лицензирования Microsoft.
+                            </p>
+                        </div>
+
+                        <div class="article-comparison-card">
+                            <div class="comparison-label">RDS CAL</div>
+                            <h4>Лицензия Remote Desktop Services</h4>
+                            <p>
+                                Требуется для доступа пользователей или
+                                устройств к сеансовым рабочим столам
+                                и приложениям RDS.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <h3>Виды RDS CAL</h3>
+
+                    <div class="article-comparison">
+
+                        <div class="article-comparison-card">
+                            <div class="comparison-label">PER USER</div>
+                            <h4>На пользователя</h4>
+                            <p>
+                                Лицензия назначается конкретному пользователю.
+                                Она подходит для сценариев, когда один человек
+                                подключается с нескольких устройств.
+                            </p>
+                        </div>
+
+                        <div class="article-comparison-card">
+                            <div class="comparison-label">PER DEVICE</div>
+                            <h4>На устройство</h4>
+                            <p>
+                                Лицензия назначается устройству. Такой вариант
+                                может быть удобен, когда одним компьютером
+                                пользуются несколько сотрудников.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <h3>Роль RD Licensing</h3>
+
+                    <p>
+                        Сервер лицензирования активируется и получает
+                        соответствующие пакеты RDS CAL. Затем он участвует
+                        в выдаче и учёте лицензий для подключающихся
+                        пользователей или устройств.
+                    </p>
+
+                    <h3>120-дневный льготный период</h3>
+
+                    <div class="article-grace-card">
+
+                        <div class="grace-number">120</div>
+
+                        <div>
+                            <div class="grace-label">DAYS / GRACE PERIOD</div>
+                            <h4>Льготный период лицензирования RDS</h4>
+                            <p>
+                                В течение первоначального 120-дневного
+                                льготного периода для работы RDS не требуется
+                                наличие настроенного сервера лицензирования.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        После окончания этого периода для подключения
+                        к RD Session Host необходимы действительные
+                        RDS CAL, выданные соответствующим сервером
+                        лицензирования.
+                    </p>
+
+                    <div class="article-warning-box">
+                        <strong>Льготный период не является постоянной лицензией</strong>
+                        <p>
+                            Он предназначен для первоначального развёртывания
+                            и настройки инфраструктуры. Его наличие не отменяет
+                            обязательств по лицензированию. Сброс льготного
+                            периода не является заменой приобретения
+                            необходимых лицензий.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- 07 -->
+
+                <section id="conclusion" class="article-section">
+
+                    <div class="article-section-number">07 / CONCLUSION</div>
+
+                    <h2>Заключение</h2>
+
+                    <p>
+                        Microsoft Remote Desktop Services — гибкая
+                        платформа для централизованного предоставления
+                        приложений и удалённых рабочих столов.
+                    </p>
+
+                    <p>
+                        Благодаря сочетанию Session Host, Connection Broker,
+                        Web Access, Gateway и Licensing можно построить
+                        инфраструктуру удалённого доступа, подходящую
+                        как для небольшой организации, так и для
+                        более масштабных корпоративных систем.
+                    </p>
+
+                    <p>
+                        При проектировании такой инфраструктуры важно
+                        учитывать безопасность, требования к ресурсам,
+                        совместимость приложений и условия лицензирования.
+                    </p>
+
+                </section>
+
+                <!-- EXPERIMENT LINK -->
+
+                <div class="article-experiment-card">
+
+                    <div class="experiment-icon">⚗</div>
+
+                    <div class="experiment-content">
+                        <div class="eyebrow">SPECIAL MATERIAL</div>
+
+                        <h3>
+                            Интересный эксперимент с длительностью
+                            льготного периода
+                        </h3>
+
+                        <p>
+                            Отдельный материал, посвящённый эксперименту
+                            с механизмом льготного периода Remote Desktop Services.
+                        </p>
+
+                        <a asp-controller="Articles"
+                           asp-action="RdsGracePeriodExperiment"
+                           class="article-experiment-button">
+                            Интересный эксперимент с длительностью
+                            льготного периода
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="article-sources">
+                    <h3>Дополнительные материалы</h3>
+
+                    <p>
+                        Официальная документация Microsoft:
+                    </p>
+
+                    <ul>
+                        <li>
+                            <a href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-services-overview"
+                               target="_blank" rel="noopener noreferrer">
+                                Обзор Remote Desktop Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-roles"
+                               target="_blank" rel="noopener noreferrer">
+                                Роли Remote Desktop Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-client-access-license"
+                               target="_blank" rel="noopener noreferrer">
+                                Лицензирование RDS CAL
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-rds-licensing-guidance"
+                               target="_blank" rel="noopener noreferrer">
+                                Руководство по льготному периоду RDS
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
